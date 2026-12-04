@@ -57,10 +57,10 @@
   .card::after { content: ""; position: absolute; inset: 0; border-radius: 22px; border: 4px solid transparent; transition: border-color .14s ease; }
   .card.focus { transform: scale(1.06); }
   .card.focus::after { border-color: rgba(255,255,255,0.92); }
-  .card .t { font-size: 37px; font-weight: 800; line-height: 1.15; }
-  .card .s { font-size: 19px; font-weight: 500; color: rgba(255,255,255,0.82); margin-top: 6px; }
+  .card .t { font-size: 33px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+  .card .s { font-size: 19px; font-weight: 500; color: rgba(255,255,255,0.82); margin-top: 6px; white-space: nowrap; }
   .row2 .card { width: 247px; height: 139px; }
-  .row2 .card .t { font-size: 34px; }
+  .row2 .card .t { font-size: 33px; }
 
   .kahf   { background: radial-gradient(120% 140% at 85% 0%, #2f8a62 0%, #1b5f43 45%, #0f3f2c 100%); }
   .baqara { background: radial-gradient(120% 140% at 85% 0%, #a07a32 0%, #6d5020 50%, #3f2d10 100%); }
@@ -136,8 +136,8 @@
   <div class="dock">
     <button class="card kahf nav" data-open="kahf" data-name="سورة الكهف"><div class="t">سورة الكهف</div><div class="s">مشاري العفاسي</div></button>
     <button class="card baqara nav" data-open="baqarah" data-name="سورة البقرة"><div class="t">سورة البقرة</div><div class="s">مشاري العفاسي</div></button>
-    <button class="card sabah nav" data-open="morning" data-name="أذكار الصباح"><div class="t">أذكار الصباح</div><div class="s">مع آية الكرسي والمعوذات</div></button>
-    <button class="card masa nav" data-open="evening" data-name="أذكار المساء"><div class="t">أذكار المساء</div><div class="s">مع آية الكرسي والمعوذات</div></button>
+    <button class="card sabah nav" data-open="morning" data-name="أذكار الصباح"><div class="t">أذكار الصباح</div><div class="s">حصن المسلم</div></button>
+    <button class="card masa nav" data-open="evening" data-name="أذكار المساء"><div class="t">أذكار المساء</div><div class="s">حصن المسلم</div></button>
     <button class="card ruqya nav" data-open="ruqyah" data-name="الرقية الشرعية"><div class="t">الرقية الشرعية</div><div class="s">من القرآن والسنة</div></button>
     <button class="card mawaqit nav" data-open="times" data-name="مواقيت الصلاة"><div class="t">مواقيت</div><div class="s" id="mawaqitSub">الرياض · أم القرى</div></button>
   </div>
@@ -297,7 +297,7 @@ function loadWeather() {
   ]).then(function (res) {
     var c = res[0].current, w = wmo(c.weather_code);
     var dust = res[1] && res[1].current ? res[1].current.dust : 0;
-    if (w.kind !== 'rain' && dust >= 150) w = { icon: '🌫️', kind: 'dust' };
+    if (w.kind !== 'rain' && dust >= 150) w = { icon: '💨', kind: 'dust' };
     if (w.icon === '☀️' && !c.is_day) w.icon = '🌙';
     weather = { icon: w.icon, temp: Math.round(c.temperature_2m), kind: w.kind };
     updateWall();
