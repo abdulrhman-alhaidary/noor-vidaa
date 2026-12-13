@@ -8,4 +8,6 @@
 - نص القرآن: [AlQuran Cloud](https://alquran.cloud) (الرسم العثماني)
 - التلاوة: مشاري العفاسي من [mp3quran](https://mp3quran.net)
 - صوت الأذان: [Beautiful adhan.ogg](https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg) من Wikimedia Commons (CC0)
-- الشكل وخلفيات الرياض: مأخوذة من [نور تي في](https://github.com/kdqhtani/noor-tv) (رخصة MIT)، والخلفيات تنحمّل من مستودعه مباشرة
+- الخلفيات: صورة حقيقية من مدن السعودية وطبيعتها كل يوم (العلا، الرياض، مكة، المدينة، جدة، عسير، جازان، حائل، الباحة، الطائف…) من [ويكيميديا كومنز](https://commons.wikimedia.org) برخص حرة، واسم المكان والمصوّر يظهر على الشاشة. القائمة في `PHOTOS` أول السكربت
+- الخط: Readex Pro، والحديث بخط أميري
+- أزرار التطبيقات تظهر لما تضغط أي سهم أو OK في الريموت، وتختفي بعد ٢٥ ثانية

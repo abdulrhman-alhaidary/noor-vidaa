@@ -6,11 +6,11 @@
 <title>نور</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #0a1126; }
-  body { font-family: 'Tajawal', sans-serif; color: #fff; }
+  body { font-family: 'Readex Pro', 'Tajawal', sans-serif; color: #fff; }
 
   /* The page is laid out at 1920×1080 and scaled to the TV browser's size. */
   #stage { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: top left; overflow: hidden; background: #0a1126; }
@@ -22,17 +22,49 @@
   .shade { position: absolute; inset: 0;
     background: linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.05) 26%, rgba(0,0,0,0) 46%, rgba(0,0,0,0.35) 72%, rgba(0,0,0,0.6) 100%); }
 
-  /* ---------- header (laid out left to right, like the Android launcher) ---------- */
-  .header { position: absolute; left: 120px; top: 54px; direction: ltr; display: flex; align-items: flex-end; }
-  .clockcol { display: flex; flex-direction: column; }
-  .friday { direction: rtl; text-align: left; font-size: 24px; color: rgba(255,255,255,0.78); height: 30px; margin-bottom: 8px; visibility: hidden; }
+  /* ---------- home: like a window on Saudi Arabia, info written on glass ---------- */
+  .night .dim { background: rgba(6,10,30,0.42); }
+  .home { position: absolute; inset: 0; direction: rtl; text-shadow: 0 2px 16px rgba(0,0,0,0.4); transition: opacity .35s ease; }
+  .glass { background: rgba(26,20,14,0.34); border: 1.5px solid rgba(255,255,255,0.14); border-radius: 30px;
+    -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); text-shadow: none; }
+  .hdate { position: absolute; right: 90px; top: 60px; }
+  .hdate .h { font-size: 52px; font-weight: 600; line-height: 1.15; }
+  .hdate .g { font-size: 28px; color: rgba(255,255,255,0.8); margin-top: 6px; }
+  .friday { font-size: 26px; color: #f3cf8a; margin-top: 10px; height: 34px; visibility: hidden; }
   .friday.on { visibility: visible; }
-  .clock { font-size: 104px; font-weight: 500; line-height: 0.9; letter-spacing: 1px; font-variant-numeric: tabular-nums; text-shadow: 0 2px 16px rgba(0,0,0,0.35); }
-  .divider { width: 2px; height: 96px; background: rgba(255,255,255,0.28); margin: 0 34px 4px; }
-  .info { direction: rtl; text-align: left; padding-bottom: 2px; text-shadow: 0 1px 10px rgba(0,0,0,0.4); }
-  .info .l1 { font-size: 34px; font-weight: 500; }
-  .info .l2 { font-size: 30px; font-weight: 500; margin-top: 8px; }
-  .info .l3 { font-size: 22px; color: rgba(255,255,255,0.72); margin-top: 8px; }
+  .wx { position: absolute; left: 90px; top: 60px; text-align: left; direction: rtl; }
+  .wx .t { font-size: 52px; font-weight: 600; line-height: 1.15; }
+  .wx .t bdi { color: #f3cf8a; }
+  .wx .c { font-size: 26px; color: rgba(255,255,255,0.78); margin-top: 6px; }
+  .bigclock { position: absolute; right: 110px; top: 270px; display: flex; align-items: flex-start; gap: 18px; }
+  .bigclock .tm { font-size: 300px; font-weight: 600; line-height: 0.9; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
+  .bigclock .ap { font-size: 70px; font-weight: 500; margin-top: 24px; color: rgba(255,255,255,0.85); }
+  .bigclock .sec { display: block; font-size: 30px; color: rgba(255,255,255,0.6); margin-top: 10px; font-weight: 400; }
+  .hadith { position: absolute; left: 90px; top: 330px; width: 760px; padding: 30px 38px; }
+  .hadith .k { font-size: 24px; color: #f3cf8a; font-weight: 500; }
+  .hadith .q.ayah { font-family: 'Amiri Quran', serif; font-size: 40px; line-height: 1.9; }
+  .hadith .q { font-family: 'Amiri', serif; font-size: 38px; line-height: 1.65; margin-top: 10px; }
+  .hadith .r { font-size: 21px; color: rgba(255,255,255,0.62); margin-top: 10px; }
+  .place { position: absolute; right: 96px; bottom: 236px; font-size: 21px; color: rgba(255,255,255,0.78); }
+  .place b { font-weight: 500; color: #fff; font-size: 24px; }
+  .bar { position: absolute; left: 90px; right: 90px; bottom: 60px; height: 160px; display: flex; }
+  .bar .cell { padding: 24px 36px; }
+  .bar .cell + .cell { border-right: 1.5px solid rgba(255,255,255,0.16); }
+  .bar .lbl { font-size: 22px; color: #f3cf8a; font-weight: 500; }
+  .bar .big { font-size: 42px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+  .bar .sub { font-size: 21px; color: rgba(255,255,255,0.65); white-space: nowrap; }
+  .c1 { flex: 0 0 380px; } .c2 { flex: 0 0 300px; } .c3 { flex: 1; }
+  .pr { display: flex; gap: 10px; margin-top: 10px; }
+  .pr div { flex: 1; text-align: center; border-radius: 16px; padding: 6px 0; }
+  .pr span { display: block; font-size: 20px; color: rgba(255,255,255,0.65); }
+  .pr b { font-size: 30px; font-weight: 500; }
+  .pr .on { background: rgba(243,207,138,0.2); box-shadow: inset 0 0 0 2px rgba(243,207,138,0.55); }
+  .pr .on span { color: #f3cf8a; }
+  /* the apps dock only shows after a remote key press */
+  .apps { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .showapps .apps { opacity: 1; visibility: visible; }
+  .showapps .hadith, .showapps .bar, .showapps .place { opacity: 0; }
+  .hadith, .bar, .place { transition: opacity .35s ease; }
 
   /* ---------- notification pills ---------- */
   .pills { position: absolute; left: 0; right: 0; top: 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; pointer-events: none; }
@@ -87,7 +119,7 @@
   .body { margin-top: 28px; flex: 1; overflow: hidden; position: relative; border-top: 1px solid rgba(255,255,255,0.10); }
   .scroll { position: absolute; left: 0; right: 0; top: 26px; transition: transform .2s ease; }
   .quran { font-family: 'Amiri Quran', serif; font-size: 54px; line-height: 2.15; text-align: justify; }
-  .quran .num { font-family: 'Tajawal', sans-serif; font-size: 28px; color: #e2c784; padding: 0 6px; }
+  .quran .num { font-family: 'Readex Pro', sans-serif; font-size: 28px; color: #e2c784; padding: 0 6px; }
   .basmala { text-align: center; font-family: 'Amiri Quran', serif; font-size: 56px; color: #e2c784; margin-bottom: 14px; }
   .dhikr { background: rgba(255,255,255,0.05); border-radius: 26px; padding: 24px 34px; margin-bottom: 20px; }
   .dhikr p { font-size: 38px; line-height: 1.8; }
@@ -113,16 +145,16 @@
   <div class="dim"></div>
   <div class="shade"></div>
 
-  <div class="header">
-    <div class="clockcol">
-      <div class="friday" id="friday"></div>
-      <div class="clock" id="clock">--:--</div>
-    </div>
-    <div class="divider"></div>
-    <div class="info">
-      <div class="l1" id="l1"></div>
-      <div class="l2" id="l2"></div>
-      <div class="l3" id="l3"></div>
+  <div class="home">
+    <div class="hdate"><div class="h" id="hijri"></div><div class="g" id="greg"></div><div class="friday" id="friday"></div></div>
+    <div class="wx"><div class="t" id="wxT"></div><div class="c" id="wxC"></div></div>
+    <div class="bigclock"><div class="tm" id="clock">--:--</div><div><span class="ap" id="ampm"></span><span class="sec" id="secs"></span></div></div>
+    <div class="hadith glass"><div class="k" id="hKind">حديث اليوم</div><div class="q" id="hText"></div><div class="r" id="hRef"></div></div>
+    <div class="place" id="place"></div>
+    <div class="bar glass">
+      <div class="cell c1"><div class="lbl">الصلاة القادمة</div><div class="big" id="nextName"></div><div class="sub" id="nextIn"></div></div>
+      <div class="cell c2"><div class="lbl" id="rLbl">رمضان</div><div class="big" id="rDays"></div><div class="sub" id="rSub"></div></div>
+      <div class="cell c3"><div class="lbl">مواقيت اليوم · الرياض</div><div class="pr" id="prow"></div></div>
     </div>
   </div>
 
@@ -131,6 +163,7 @@
     <div class="pill soft" id="notePill"></div>
   </div>
 
+  <div class="apps">
   <div class="title" id="title">سورة الكهف</div>
 
   <div class="dock">
@@ -146,6 +179,7 @@
     <button class="card seen nav" data-url="https://seenshow.com/explore" data-name="سين"><div class="t">سين</div><div class="s">مسلسلات وبرامج</div></button>
     <button class="card shahid nav" data-url="https://shahid.mbc.net/" data-name="شاهد"><div class="t">شاهد</div><div class="s">MBC</div></button>
     <button class="card yt nav" data-url="https://www.youtube.com/tv" data-name="يوتيوب"><div class="t">يوتيوب</div><div class="s">YouTube</div></button>
+  </div>
   </div>
 
   <!-- reader -->
@@ -189,13 +223,61 @@ var CONFIG = {
   aladhanMethod: 4,      // Umm al-Qura
   adhanOnFajr: false,    // Fajr: banner only, no sound
   reciterBase: 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/',
-  // Riyadh wallpapers from Noor TV (github.com/kdqhtani/noor-tv, MIT)
-  wallBase: 'https://raw.githubusercontent.com/kdqhtani/noor-tv/main/themes/riyadh/wallpapers/'
+  appsHideAfter: 25      // seconds before the apps row hides again
 };
+
+/* ===================== daily photos of Saudi Arabia =====================
+   Real photos from Wikimedia Commons (free licences, credit shown on screen).
+   One per day, in this order, then it starts again. */
+var WM = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/';
+var PHOTOS = [
+  ['7/7e/Elephant_Rock_2020.jpg', 'العلا', 'جبل الفيل', 'Richard Mortel', 'CC BY 2.0'],
+  ['9/98/Riyadh_Skyline_showing_the_King_Abdullah_Financial_District_%28KAFD%29_and_the_famous_Kingdom_Tower_.jpg', 'الرياض', 'برج المملكة ومركز الملك عبدالله المالي', 'B.alotaby', 'CC BY-SA 4.0'],
+  ['f/f7/Kaaba%2C_Never_still.jpg', 'مكة المكرمة', 'المسجد الحرام', 'omar_chatriwala', 'CC BY 2.0'],
+  ['4/45/%D8%B1%D8%AC%D8%A7%D9%84_%D8%A3%D9%84%D9%85%D8%B91.jpg', 'عسير', 'قرية رجال ألمع', 'هيئة التراث', 'CC BY-SA 4.0'],
+  ['4/42/Farsan_Island_%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9_%D9%81%D8%B1%D8%B3%D8%A7%D9%86_-_panoramio_%281%29.jpg', 'جازان', 'جزيرة فرسان', 'Khaled Zangoti', 'CC BY 3.0'],
+  ['4/41/%D8%AA%D9%86%D9%88%D8%B9_%D8%A7%D9%84%D8%BA%D8%B7%D8%A7%D8%A1_%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D9%8A_%D8%A8%D9%8A%D9%86_%D8%AC%D8%A8%D8%A7%D9%84_%D8%A3%D8%AC%D8%A7_%D8%A8%D9%85%D9%86%D8%B7%D9%82%D8%A9_%D8%AD%D8%A7%D8%A6%D9%84.jpg', 'حائل', 'جبال أجا', 'وكالة الأنباء السعودية', 'CC BY-SA 4.0'],
+  ['e/eb/AlBalad_CoralHouses.JPG', 'جدة', 'جدة التاريخية (البلد)', 'Jpatokal', 'CC BY-SA 4.0'],
+  ['8/84/Mosque_of_Prophet_Muhammad_SAW_-_panoramio.jpg', 'المدينة المنورة', 'المسجد النبوي', 'GusJuned', 'CC BY-SA 3.0'],
+  ['7/75/Edge_of_the_World.jpg', 'الرياض', 'حافة العالم', 'S0lL0 TRAVELER', 'CC BY-SA 4.0'],
+  ['1/14/Madain_Saleh_2017_02.jpg', 'العلا', 'الحِجر (مدائن صالح)', 'Ahmad AlHasanat', 'CC BY-SA 4.0'],
+  ['3/36/Sarawat_Mountains%2C_Baha_Region%2C_Saudi_Arabia_%281%29.jpg', 'الباحة', 'جبال السروات', 'Richard Mortel', 'CC BY 2.0'],
+  ['e/e3/Ras_Shada_%2CFarsan_island_%D8%B1%D8%A7%D8%B3_%D8%B4%D8%AF%D8%A7_%2C%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9_%D9%81%D8%B1%D8%B3%D8%A7%D9%86_-_panoramio.jpg', 'جازان', 'رأس شدا، فرسان', 'Khaled Zangoti', 'CC BY 3.0'],
+  ['2/2d/Taif_Mountains_3.jpg', 'الطائف', 'جبال الطائف', 'Nick Shields', 'CC BY 2.0'],
+  ['c/ce/The_massive_sand_dunes_of_Rub_Al_Khali.jpg', 'الربع الخالي', 'كثبان الربع الخالي', 'Srk60', 'CC BY-SA 4.0'],
+  ['2/20/Riyadh_Skyline.jpg', 'الرياض', 'الرياض ليلًا', 'B.alotaby', 'CC BY-SA 4.0'],
+  ['9/93/Origineel_huis_Najran.JPG', 'نجران', 'بيت طيني قديم', 'TacoJeddah', 'CC BY-SA 3.0'],
+  ['d/d8/Wahba_Crater_at_sunrise%2C_Saudi_Arabia_7.jpg', 'الطائف', 'فوهة الوعبة', 'Richard Mortel', 'CC BY 2.0'],
+  ['a/a7/Mosque_of_the_Prophet_Muhammad_at_night.jpg', 'المدينة المنورة', 'المسجد النبوي ليلًا', 'Wajahat Mahmood', 'CC BY-SA 2.0'],
+  ['3/39/Red_Sea_at_Umm_Lajj%2C_Saudi_Arabia_%284%29.jpg', 'أملج', 'شاطئ البحر الأحمر', 'Richard Mortel', 'CC BY 2.0'],
+  ['f/ff/%D8%AC%D8%A8%D8%A7%D9%84_%D8%A3%D8%AC%D8%A7.jpg', 'حائل', 'جبال أجا', 'saudipics', 'CC BY-SA 4.0'],
+  ['d/df/Sunset_in_Jazan.jpg', 'جازان', 'غروب على البحر', 'MrJoker07', 'CC BY-SA 3.0'],
+  ['b/b0/Khurais_Red_Sand_Dunes.jpg', 'الرياض', 'رمال خريص الحمراء', 'Arif917', 'CC BY-SA 4.0'],
+  ['4/40/Rijal_Almaa_village_2021.jpg', 'عسير', 'رجال ألمع', 'Richard Mortel', 'CC BY 2.0'],
+  ['8/86/Elephant_rock%2C_Al-%27Ula.jpg', 'العلا', 'جبل الفيل', 'Uhooep', 'CC BY-SA 4.0'],
+  ['0/0b/Al-Baha%27s_Ancient_Mountain_Roads%3B_2%2C000_Years_of_History%2C_Kingdom_of_Saudi_Arabia_%282025%29.jpg', 'الباحة', 'طرق الجبال القديمة', 'وكالة الأنباء السعودية', 'CC BY-SA 4.0']
+];
+function photoUrl(p) { var f = p[0].split('/').pop(); return WM + p[0] + '/1920px-' + f; }
+
+var HADITH = [
+  ['إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى', 'متفق عليه'],
+  ['من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت', 'متفق عليه'],
+  ['لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه', 'متفق عليه'],
+  ['المسلم من سلم المسلمون من لسانه ويده', 'متفق عليه'],
+  ['أحب الأعمال إلى الله أدومها وإن قلّ', 'متفق عليه'],
+  ['خيركم من تعلّم القرآن وعلّمه', 'رواه البخاري'],
+  ['يسّروا ولا تعسّروا، وبشّروا ولا تنفّروا', 'متفق عليه'],
+  ['من سلك طريقًا يلتمس فيه علمًا سهّل الله له به طريقًا إلى الجنة', 'رواه مسلم'],
+  ['الكلمة الطيبة صدقة', 'متفق عليه'],
+  ['تبسّمك في وجه أخيك لك صدقة', 'رواه الترمذي'],
+  ['الدين النصيحة', 'رواه مسلم'],
+  ['ليس الشديد بالصُّرَعة، إنما الشديد الذي يملك نفسه عند الغضب', 'متفق عليه']
+];
 
 /* ===================== helpers ===================== */
 function $(id) { return document.getElementById(id); }
 function pad(n) { return (n < 10 ? '0' : '') + n; }
+function AR(s) { return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
 var AR_DAYS = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function nowRiyadh() { var d = new Date(); return new Date(d.getTime() + d.getTimezoneOffset() * 60000 + CONFIG.tz * 3600000); }
@@ -280,26 +362,30 @@ function nextPrayer(nowMin) {
 }
 
 /* ===================== weather + wallpaper mood ===================== */
-var weather = { icon: '', temp: null, kind: 'clear' };
+var weather = { icon: '', temp: null, kind: 'clear', txt: '', hi: null, lo: null };
 function wmo(code) {
-  if (code === 0 || code === 1) return { icon: '☀️', kind: 'clear' };
-  if (code === 2) return { icon: '⛅', kind: 'cloudy' };
-  if (code === 3 || code === 45 || code === 48) return { icon: '☁️', kind: 'cloudy' };
-  if (code >= 95) return { icon: '⛈️', kind: 'rain' };
-  if (code >= 51) return { icon: '🌧️', kind: 'rain' };
-  return { icon: '🌤️', kind: 'clear' };
+  if (code === 0 || code === 1) return { icon: '☀️', kind: 'clear', txt: 'صحو' };
+  if (code === 2) return { icon: '⛅', kind: 'cloudy', txt: 'غائم جزئيًا' };
+  if (code === 3) return { icon: '☁️', kind: 'cloudy', txt: 'غائم' };
+  if (code === 45 || code === 48) return { icon: '🌫️', kind: 'cloudy', txt: 'ضباب' };
+  if (code >= 95) return { icon: '⛈️', kind: 'rain', txt: 'عواصف رعدية' };
+  if (code >= 51) return { icon: '🌧️', kind: 'rain', txt: 'ممطر' };
+  return { icon: '🌤️', kind: 'clear', txt: 'صحو' };
 }
 function loadWeather() {
   var base = '?latitude=' + CONFIG.lat + '&longitude=' + CONFIG.lng;
   Promise.all([
-    fetch('https://api.open-meteo.com/v1/forecast' + base + '&current=temperature_2m,weather_code,is_day&timezone=Asia%2FRiyadh').then(function (r) { return r.json(); }),
+    fetch('https://api.open-meteo.com/v1/forecast' + base + '&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Asia%2FRiyadh').then(function (r) { return r.json(); }),
     fetch('https://air-quality-api.open-meteo.com/v1/air-quality' + base + '&current=dust').then(function (r) { return r.json(); }).catch(function () { return null; })
   ]).then(function (res) {
     var c = res[0].current, w = wmo(c.weather_code);
     var dust = res[1] && res[1].current ? res[1].current.dust : 0;
-    if (w.kind !== 'rain' && dust >= 150) w = { icon: '💨', kind: 'dust' };
-    if (w.icon === '☀️' && !c.is_day) w.icon = '🌙';
-    weather = { icon: w.icon, temp: Math.round(c.temperature_2m), kind: w.kind };
+    if (w.kind !== 'rain' && dust >= 300) w = { icon: '💨', kind: 'dust', txt: 'غبار كثيف' };
+    else if (w.kind !== 'rain' && dust >= 150) w = { icon: '💨', kind: 'dust', txt: 'غبار' };
+    if (w.icon === '☀️' && !c.is_day) { w.icon = '🌙'; w.txt = 'صافٍ'; }
+    var dl = res[0].daily || {};
+    weather = { icon: w.icon, temp: Math.round(c.temperature_2m), kind: w.kind, txt: w.txt,
+      hi: dl.temperature_2m_max ? Math.round(dl.temperature_2m_max[0]) : null, lo: dl.temperature_2m_min ? Math.round(dl.temperature_2m_min[0]) : null };
     updateWall();
   }).catch(function () { updateWall(); });
 }
@@ -311,33 +397,96 @@ function timeOfDay() {
   if (m >= times.asr && m < times.maghrib + 30) return 'evening';
   return 'night';
 }
-function updateWall() {
-  var name = timeOfDay() + '-' + weather.kind + '.jpg';
-  if (name === curWall) return;
+function dayNumber(d) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
+function updateWall(step) {
+  var d = nowRiyadh();
+  if (typeof step === 'number') wallShift += step;
+  var idx = ((dayNumber(d) + wallShift) % PHOTOS.length + PHOTOS.length) % PHOTOS.length, p = PHOTOS[idx], url = photoUrl(p);
+  document.body.className = timeOfDay() === 'night' ? 'night' + (appsOn ? ' showapps' : '') : (appsOn ? 'showapps' : '');
+  if (url === curWall) return;
   var img = new Image();
   img.onload = function () {
-    curWall = name; wallFlip = !wallFlip;
+    curWall = url; wallFlip = !wallFlip;
     var on = $(wallFlip ? 'wallA' : 'wallB'), off = $(wallFlip ? 'wallB' : 'wallA');
-    on.style.backgroundImage = 'url(' + CONFIG.wallBase + name + ')';
+    on.style.backgroundImage = 'url("' + url + '")';
     on.className = 'wall on'; off.className = 'wall';
+    $('place').innerHTML = '📍 <b>' + p[1] + '</b> · ' + p[2] + ' · <span dir="ltr">' + p[3] + ', ' + p[4] + '</span>';
   };
-  img.src = CONFIG.wallBase + name;
+  img.onerror = function () { if (!curWall) updateWall(1); };
+  img.src = url;
 }
+var wallShift = 0, appsOn = false;
 
 /* ===================== clock tick ===================== */
-var fired = {};
+var fired = {}, daily = '';
+function leftWords(mins) {
+  var h = Math.floor(mins / 60), r = mins % 60;
+  if (!h) return 'بعد ' + AR(r) + ' دقيقة';
+  var hs = h === 1 ? 'ساعة' : (h === 2 ? 'ساعتين' : AR(h) + ' ساعات');
+  return 'بعد ' + hs + (r ? ' و' + AR(r) + ' دقيقة' : '');
+}
+function dailyStuff(d, hj) {
+  showVerseOrHadith(dayNumber(d));
+  if (hj.month === 9) { $('rLbl').textContent = 'رمضان مبارك'; $('rDays').textContent = 'اليوم ' + AR(hj.day); $('rSub').textContent = 'من شهر رمضان'; return; }
+  for (var i = 1; i < 400; i++) {
+    var t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i), q = hijriParts(t);
+    if (q.month === 9 && q.day === 1) {
+      $('rLbl').textContent = 'رمضان';
+      $('rDays').textContent = AR(i) + ' يوم';
+      $('rSub').textContent = 'يبدأ ' + AR_DAYS[t.getDay()] + ' ' + AR(t.getDate()) + ' ' + AR_MONTHS[t.getMonth()];
+      return;
+    }
+  }
+}
+// One day an ayah, the next a hadith. Ayah text is fetched in Uthmani script, never typed by hand.
+var AYAT = ['2:152', '2:186', '13:28', '94:5', '3:139', '2:153', '14:7', '40:60', '20:114', '49:10', '16:128', '29:69'];
+function showHadith(n) {
+  var hd = HADITH[n % HADITH.length];
+  $('hKind').textContent = 'حديث اليوم';
+  $('hText').className = 'q';
+  $('hText').textContent = 'قال رسول الله ﷺ: «' + hd[0] + '»';
+  $('hRef').textContent = hd[1];
+}
+function showVerseOrHadith(dn) {
+  var half = Math.floor(dn / 2);
+  if (dn % 2 === 0) { showHadith(half); return; }
+  showHadith(half); // shown until the ayah arrives, and kept if there is no internet
+  ayah(AYAT[half % AYAT.length]).then(function (a) {
+    $('hKind').textContent = 'آية اليوم';
+    $('hText').className = 'q ayah';
+    $('hText').textContent = '﴿' + a.text + '﴾';
+    $('hRef').textContent = a.surah.name + ' · الآية ' + AR(a.numberInSurah);
+  }).catch(function () {});
+}
+var appsTimer = null;
+function showApps() {
+  appsOn = true; updateWall();
+  clearTimeout(appsTimer);
+  appsTimer = setTimeout(function () { if (mode === 'home') { appsOn = false; updateWall(); } }, CONFIG.appsHideAfter * 1000);
+}
 function tick() {
   var d = nowRiyadh();
   loadTimes(d);
   var h = d.getHours(), m = d.getMinutes(), hh = h % 12; if (hh === 0) hh = 12;
-  $('clock').textContent = pad(hh) + ':' + pad(m);
+  $('clock').textContent = AR(hh + ':' + pad(m));
+  $('ampm').textContent = h < 12 ? 'ص' : 'م';
+  $('secs').textContent = AR(pad(d.getSeconds()));
   var hj = hijriParts(d);
   var nowMin = h * 60 + m, np = nextPrayer(nowMin), left = np.at - nowMin;
   var leftTxt = Math.floor(left / 60) + ':' + pad(left % 60);
 
-  $('l1').innerHTML = hj.text + (weather.temp !== null ? ' · ' + weather.icon + ' <bdi>' + weather.temp + '°</bdi>' : '');
-  $('l2').innerHTML = '🕌 ' + np.p.n + ' بعد <bdi>' + leftTxt + '</bdi>';
-  $('l3').textContent = AR_DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + AR_MONTHS[d.getMonth()];
+  $('hijri').textContent = AR_DAYS[d.getDay()] + ' ' + AR(hj.text) + ' هـ';
+  $('greg').textContent = AR(d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' ' + d.getFullYear()) + ' م';
+  if (weather.temp !== null) {
+    $('wxT').innerHTML = '<bdi>' + AR(weather.temp) + '°</bdi> ' + weather.txt;
+    $('wxC').textContent = CONFIG.city + (weather.hi !== null ? ' · ' + AR(weather.hi) + '° / ' + AR(weather.lo) + '°' : '');
+  } else { $('wxT').textContent = ''; $('wxC').textContent = CONFIG.city; }
+  $('nextName').textContent = np.p.n + ' ' + AR(fmt12(np.at % 1440)) + ' ' + (np.at % 1440 < 720 ? 'ص' : 'م');
+  $('nextIn').textContent = leftWords(left);
+  var row = '';
+  PRAYERS.forEach(function (p) { row += '<div class="' + (p === np.p ? 'on' : '') + '"><span>' + p.n + '</span><b>' + AR(fmt12(times[p.k])) + '</b></div>'; });
+  $('prow').innerHTML = row;
+  if (daily !== timesDay) { daily = timesDay; dailyStuff(d, hj); }
 
   var badge = d.getDay() === 5 ? 'جمعة مباركة 🌿' : (hj.day >= 13 && hj.day <= 15 ? 'الأيام البيض 🤍' : '');
   $('friday').textContent = badge; $('friday').className = 'friday' + (badge ? ' on' : '');
@@ -537,6 +686,12 @@ document.addEventListener('keydown', function (e) {
   if (adhanOn()) { stopAdhan(); e.preventDefault(); return; }
   var isBack = (k === 8 || k === 27 || k === 461 || k === 10009 || k === 166);
   if (mode !== 'home' && isBack) { closePanel(); e.preventDefault(); return; }
+  if (mode === 'home' && !appsOn) {
+    if (k === 37 || k === 39 || k === 38 || k === 40 || k === 13) { showApps(); e.preventDefault(); }
+    return;
+  }
+  if (mode === 'home' && isBack) { appsOn = false; clearTimeout(appsTimer); updateWall(); e.preventDefault(); return; }
+  if (mode === 'home') showApps();
   if (mode === 'reader') {
     if (k === 38) { scrollY -= 260; applyScroll(); e.preventDefault(); return; }
     if (k === 40) { scrollY += 260; applyScroll(); e.preventDefault(); return; }
@@ -547,14 +702,15 @@ document.addEventListener('keydown', function (e) {
 });
 document.addEventListener('click', function (e) {
   var el = e.target.closest ? e.target.closest('.nav, .rnav, .tnav') : null;
-  if (el) { setFocus(el); activate(el); }
+  if (el) { setFocus(el); activate(el); return; }
+  if (mode === 'home' && !appsOn) showApps();
 });
 
 /* ===================== start ===================== */
 fit();
 tick(); setInterval(tick, 1000);
 loadWeather(); setInterval(loadWeather, 30 * 60 * 1000);
-updateWall(); setInterval(updateWall, 5 * 60 * 1000);
+updateWall(); setInterval(function () { updateWall(); }, 5 * 60 * 1000);
 setFocus(document.querySelector('.card.nav'));
 setInterval(function () { var d = nowRiyadh(); if (d.getHours() === 3 && d.getMinutes() === 0) location.reload(); }, 60000);
 </script>
