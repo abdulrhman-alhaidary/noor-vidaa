@@ -42,11 +42,11 @@
   .bigclock .sec { display: block; font-size: 30px; color: rgba(255,255,255,0.6); margin-top: 10px; font-weight: 400; }
   .hadith { position: absolute; left: 90px; top: 300px; width: 880px; padding: 30px 38px; }
   .hadith .k { font-size: 24px; color: #f3cf8a; font-weight: 500; }
-  .hadith .qbox { position: relative; max-height: 330px; height: auto; overflow: hidden; margin-top: 10px; }
+  .hadith .qbox { position: relative; max-height: 290px; height: auto; overflow: hidden; margin-top: 10px; }
   .hadith .qbox.long { -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
   .hadith .q { font-family: 'Amiri', serif; font-size: 38px; line-height: 1.65; }
   .hadith .r { font-size: 21px; color: rgba(255,255,255,0.62); margin-top: 10px; }
-  .place { position: absolute; right: 96px; bottom: 236px; font-size: 21px; color: rgba(255,255,255,0.78); }
+  .place { position: absolute; left: 90px; top: 168px; direction: rtl; text-align: left; font-size: 21px; color: rgba(255,255,255,0.78); }
   .place b { font-weight: 500; color: #fff; font-size: 24px; }
   .bar { position: absolute; left: 90px; right: 90px; bottom: 60px; height: 160px; display: flex; }
   .bar .cell { padding: 24px 36px; }
@@ -68,10 +68,12 @@
   .hadith, .bar, .place { transition: opacity .35s ease; }
 
   /* ---------- notification pills ---------- */
-  .pills { position: absolute; left: 0; right: 0; top: 210px; display: flex; flex-direction: column; align-items: center; gap: 22px; pointer-events: none; }
-  .pill { display: none; border-radius: 999px; padding: 22px 56px; font-weight: 700; text-align: center;
-    background: rgba(14,46,34,0.86); border: 3px solid #e2c784; font-size: 52px; box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
-  .pill.soft { background: rgba(10,22,18,0.72); border: none; font-size: 36px; padding: 18px 44px; }
+  /* notices sit in one line under the clock and the hadith, in the page's own glass style */
+  .pills { position: absolute; left: 0; right: 0; bottom: 244px; display: flex; flex-direction: column; align-items: center; gap: 12px; pointer-events: none; }
+  .pill { display: none; border-radius: 26px; padding: 14px 44px; text-align: center; font-family: 'Readex Pro', sans-serif;
+    font-size: 34px; font-weight: 500; color: #fff; background: rgba(26,20,14,0.5); border: 1.5px solid rgba(255,255,255,0.16);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); }
+  .pill:not(.soft) { font-size: 40px; font-weight: 600; border-color: rgba(243,207,138,0.7); color: #f3cf8a; }
   .pill.on { display: block; }
 
   /* ---------- big title of the focused card ---------- */
@@ -485,7 +487,7 @@ function tick() {
   $('prow').innerHTML = row;
   if (daily !== timesDay) { daily = timesDay; dailyStuff(d, hj); }
 
-  var badge = d.getDay() === 5 ? 'جمعة مباركة 🌿' : (hj.day >= 13 && hj.day <= 15 ? 'الأيام البيض 🤍' : '');
+  var badge = d.getDay() === 5 ? 'جمعة مباركة' : (hj.day >= 13 && hj.day <= 15 ? 'الأيام البيض' : '');
   $('friday').textContent = badge; $('friday').className = 'friday' + (badge ? ' on' : '');
   $('mawaqitSub').textContent = np.p.n + ' ' + fmt12(np.at % 1440);
 
@@ -501,7 +503,7 @@ function tick() {
 /* ===================== adhan + reminder pills ===================== */
 var adhanTimer = null;
 function startAdhan(p) {
-  $('adhanPill').textContent = '🕌 حان الآن موعد أذان ' + p.n;
+  $('adhanPill').textContent = 'حان الآن موعد أذان ' + p.n;
   $('adhanPill').className = 'pill on';
   if (p.k !== 'fajr' || CONFIG.adhanOnFajr) { var a = $('adhanAudio'); a.currentTime = 0; var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); }
   clearTimeout(adhanTimer); adhanTimer = setTimeout(stopAdhan, 4 * 60 * 1000);
@@ -516,6 +518,7 @@ function updateNote(d, nowMin) {
   if (d.getDay() === 5) txt = nowMin < times.maghrib ? 'اليوم الجمعة… لا تنسى سورة الكهف' : 'لا تنسى الصلاة على الحبيب محمد ﷺ';
   else if (nowMin % 45 === 0) txt = 'صلّ على النبي ﷺ';
   var el = $('notePill');
+  if (adhanOn()) txt = '';
   if (txt) { if (el.textContent !== txt) el.textContent = txt; el.className = 'pill soft on'; }
   else el.className = 'pill soft';
 }
