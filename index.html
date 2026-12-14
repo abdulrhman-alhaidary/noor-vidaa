@@ -355,7 +355,8 @@ function nextPrayer(nowMin) {
 /* ===================== weather + wallpaper mood ===================== */
 var weather = { icon: '', temp: null, kind: 'clear', txt: '', hi: null, lo: null };
 function wmo(code) {
-  if (code === 0 || code === 1) return { icon: '☀️', kind: 'clear', txt: 'صحو' };
+  if (code === 0) return { icon: '☀️', kind: 'clear', txt: 'مشمس' };
+  if (code === 1) return { icon: '☀️', kind: 'clear', txt: 'مشمس جزئيًا' };
   if (code === 2) return { icon: '⛅', kind: 'cloudy', txt: 'غائم جزئيًا' };
   if (code === 3) return { icon: '☁️', kind: 'cloudy', txt: 'غائم' };
   if (code === 45 || code === 48) return { icon: '🌫️', kind: 'cloudy', txt: 'ضباب' };
@@ -366,14 +367,16 @@ function wmo(code) {
 function loadWeather() {
   var base = '?latitude=' + CONFIG.lat + '&longitude=' + CONFIG.lng;
   Promise.all([
-    fetch('https://api.open-meteo.com/v1/forecast' + base + '&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Asia%2FRiyadh').then(function (r) { return r.json(); }),
+    fetch('https://api.open-meteo.com/v1/forecast' + base + '&current=temperature_2m,weather_code,is_day,visibility&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Asia%2FRiyadh').then(function (r) { return r.json(); }),
     fetch('https://air-quality-api.open-meteo.com/v1/air-quality' + base + '&current=dust').then(function (r) { return r.json(); }).catch(function () { return null; })
   ]).then(function (res) {
     var c = res[0].current, w = wmo(c.weather_code);
     var dust = res[1] && res[1].current ? res[1].current.dust : 0;
-    if (w.kind !== 'rain' && dust >= 300) w = { icon: '💨', kind: 'dust', txt: 'غبار كثيف' };
-    else if (w.kind !== 'rain' && dust >= 150) w = { icon: '💨', kind: 'dust', txt: 'غبار' };
-    if (w.icon === '☀️' && !c.is_day) { w.icon = '🌙'; w.txt = 'صافٍ'; }
+    // The dust model alone often reads high on clear days, so dust is shown only when visibility is really down.
+    var vis = typeof c.visibility === 'number' ? c.visibility : 99999;
+    if (w.kind !== 'rain' && vis < 2000 && dust >= 150) w = { icon: '💨', kind: 'dust', txt: 'غبار كثيف' };
+    else if (w.kind !== 'rain' && vis < 6000 && dust >= 150) w = { icon: '💨', kind: 'dust', txt: 'غبار' };
+    if (!c.is_day && w.kind === 'clear') { w.icon = '🌙'; w.txt = c.weather_code === 0 ? 'صافٍ' : 'صافٍ جزئيًا'; }
     var dl = res[0].daily || {};
     weather = { icon: w.icon, temp: Math.round(c.temperature_2m), kind: w.kind, txt: w.txt,
       hi: dl.temperature_2m_max ? Math.round(dl.temperature_2m_max[0]) : null, lo: dl.temperature_2m_min ? Math.round(dl.temperature_2m_min[0]) : null };
@@ -511,12 +514,15 @@ function startAdhan(p) {
 function stopAdhan() { $('adhanPill').className = 'pill'; $('adhanAudio').pause(); clearTimeout(adhanTimer); }
 function adhanOn() { return $('adhanPill').className.indexOf('on') >= 0; }
 
-// A line under the adhan pill: «صلّ على النبي ﷺ» for a minute every 45 minutes,
-// and on Friday the Kahf reminder before Maghrib, then the salawat reminder after it.
+// Notices under the clock (one minute each):
+//  - «اللهم صل وسلم على نبينا محمد ﷺ» from Thursday Maghrib to Friday Maghrib, every half hour at :15 and :45
+//  - the Kahf reminder on Friday from Fajr to Maghrib, every half hour at :00 and :30
 function updateNote(d, nowMin) {
-  var txt = '';
-  if (d.getDay() === 5) txt = nowMin < times.maghrib ? 'اليوم الجمعة… لا تنسى سورة الكهف' : 'لا تنسى الصلاة على الحبيب محمد ﷺ';
-  else if (nowMin % 45 === 0) txt = 'صلّ على النبي ﷺ';
+  var txt = '', day = d.getDay(), m = d.getMinutes();
+  var salawatTime = (day === 4 && nowMin >= times.maghrib) || (day === 5 && nowMin < times.maghrib);
+  var kahfTime = day === 5 && nowMin >= times.fajr && nowMin < times.maghrib;
+  if (kahfTime && m % 30 === 0) txt = 'اليوم الجمعة… لا تنسَ قراءة سورة الكهف';
+  else if (salawatTime && m % 30 === 15) txt = 'اللهم صلِّ وسلم على نبينا محمد ﷺ';
   var el = $('notePill');
   if (adhanOn()) txt = '';
   if (txt) { if (el.textContent !== txt) el.textContent = txt; el.className = 'pill soft on'; }
