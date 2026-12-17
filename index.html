@@ -212,7 +212,7 @@
     </div>
   </div>
 
-  <audio id="adhanAudio" preload="auto"><source src="adhan.ogg" type="audio/ogg"></audio>
+  <audio id="adhanAudio" preload="none"></audio>
   <audio id="recite" preload="none"></audio>
 </div>
 
@@ -224,7 +224,14 @@ var CONFIG = {
   lng: 46.6753,
   tz: 3,                 // Saudi Arabia, no daylight saving
   aladhanMethod: 4,      // Umm al-Qura
-  adhanOnFajr: false,    // Fajr: banner only, no sound
+  adhanOnFajr: true,     // play the adhan at Fajr too
+  adhanFiles: {          // which muezzin for each prayer
+    fajr: 'adhan-qassas.mp3',   // محمد قصاص
+    dhuhr: 'adhan-husary.mp3',  // محمود الحصري
+    asr: 'adhan-mulla.mp3',     // علي ملا
+    maghrib: 'adhan-mulla.mp3', // علي ملا
+    isha: 'adhan-qassas.mp3'    // محمد قصاص
+  },
   reciterBase: 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/',
   appsHideAfter: 25      // seconds before the apps row hides again
 };
@@ -508,10 +515,16 @@ var adhanTimer = null;
 function startAdhan(p) {
   $('adhanPill').textContent = 'حان الآن موعد أذان ' + p.n;
   $('adhanPill').className = 'pill on';
-  if (p.k !== 'fajr' || CONFIG.adhanOnFajr) { var a = $('adhanAudio'); a.currentTime = 0; var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); }
-  clearTimeout(adhanTimer); adhanTimer = setTimeout(stopAdhan, 4 * 60 * 1000);
+  if (p.k !== 'fajr' || CONFIG.adhanOnFajr) {
+    var a = $('adhanAudio'), f = CONFIG.adhanFiles[p.k] || CONFIG.adhanFiles.dhuhr;
+    if (a.getAttribute('src') !== f) { a.setAttribute('src', f); a.load(); }
+    try { a.currentTime = 0; } catch (e) {}
+    var pr = a.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
+  clearTimeout(adhanTimer); adhanTimer = setTimeout(stopAdhan, 5 * 60 * 1000);
 }
 function stopAdhan() { $('adhanPill').className = 'pill'; $('adhanAudio').pause(); clearTimeout(adhanTimer); }
+$('adhanAudio').addEventListener('ended', function () { clearTimeout(adhanTimer); adhanTimer = setTimeout(stopAdhan, 20000); });
 function adhanOn() { return $('adhanPill').className.indexOf('on') >= 0; }
 
 // Notices under the clock (one minute each):
